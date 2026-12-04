@@ -18,6 +18,10 @@
   Referrer-Policy: no-referrer
   Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 
-# Démonstration : accessible aux visiteurs, jamais indexée (pages et ressources).
-/apercu/*
+# Démonstration : accessible aux visiteurs, jamais indexée (page, fichiers et 404).
+# Deux motifs exacts, sans recouvrement : « /apercu/* » toucherait aussi /apercu-xxx.
+/apercu/
+  X-Robots-Tag: noindex, nofollow
+
+/apercu/:fichier
   X-Robots-Tag: noindex, nofollow
