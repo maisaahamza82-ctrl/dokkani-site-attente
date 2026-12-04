@@ -1,17 +1,14 @@
 # DOKKANI — en-têtes HTTP pour le projet Netlify du site officiel
 # (ignoré par GitHub Pages/Jekyll car le nom commence par « _ »).
 #
-# ÉTAPE 1 (actuelle) : CSP en Report-Only. Les balises <meta> CSP des pages
-# restent la politique appliquée ; l'en-tête ne fait que signaler.
-# ÉTAPE 2 : remplacer la ligne « Content-Security-Policy-Report-Only » par
-# « Content-Security-Policy » (même valeur + upgrade-insecure-requests),
-# après validation sans violation sur l'URL temporaire Netlify.
+# CSP appliquée (mode enforced). Les balises <meta> CSP des pages portent la
+# même politique, sans frame-ancestors (non pris en charge dans une balise meta).
 #
 # HSTS : volontairement SANS includeSubDomains et SANS preload.
 
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
