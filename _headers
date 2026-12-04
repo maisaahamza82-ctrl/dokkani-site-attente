@@ -1,15 +1,23 @@
-# DOKKANI — en-têtes HTTP pour le projet Netlify du site officiel
+# DOKKANI — en-têtes HTTP pour Netlify (production et préproduction)
 # (ignoré par GitHub Pages/Jekyll car le nom commence par « _ »).
 #
 # CSP appliquée (mode enforced). Les balises <meta> CSP des pages portent la
 # même politique, sans frame-ancestors (non pris en charge dans une balise meta).
 #
-# HSTS : volontairement SANS includeSubDomains et SANS preload.
+# HSTS progressif, SANS includeSubDomains et SANS preload :
+#   300 (mise en production) -> 86400 (après 7 jours stables) -> 31536000.
+#
+# Le noindex de la PRÉPRODUCTION n'est pas dans ce fichier : il est ajouté par la
+# commande de build du seul projet Netlify de préproduction.
 
 /*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=300
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# Démonstration : accessible aux visiteurs, jamais indexée (pages et ressources).
+/apercu/*
+  X-Robots-Tag: noindex, nofollow
