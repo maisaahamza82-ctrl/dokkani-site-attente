@@ -1,0 +1,7 @@
+# DOKKANI — configuration Netlify (site statique, aucune étape de build).
+# Ce fichier a priorité sur les réglages de l'interface Netlify.
+# Les en-têtes HTTP restent définis dans le fichier _headers.
+
+[build]
+  publish = "."
+  command = "echo 'Site statique : aucune étape de build'"
